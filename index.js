@@ -9,25 +9,74 @@ app.use(express.json());
 // dummy data
 const items = [
   {
-    id: 1,
-    name: "Wireless Headphones",
-    description: "High-quality sound with noise cancellation.",
-    price: 150,
-    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",
-  },
-  {
     id: 2,
-    name: "Smart Watch",
-    description: "Track your health and activities easily.",
-    price: 200,
-    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",
+    name: "Smartphone",
+    description: "Latest model with a stunning 6.7-inch OLED display.",
+    price: 999,
+    image: "https://picsum.photos/id/160/600/400",
   },
   {
     id: 3,
     name: "Mechanical Keyboard",
-    description: "RGB lighting and smooth typing experience.",
+    description: "Tactile feedback with customizable RGB lighting.",
     price: 120,
-    image: "https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?w=500",
+    image: "https://picsum.photos/id/180/600/400",
+  },
+  {
+    id: 4,
+    name: "Smart Watch",
+    description: "Track your fitness and receive notifications on the go.",
+    price: 250,
+    image: "https://picsum.photos/id/175/600/400",
+  },
+  {
+    id: 5,
+    name: "Laptop Pro",
+    description: "Powerful performance for creators and professionals.",
+    price: 1500,
+    image: "https://picsum.photos/id/1/600/400",
+  },
+  {
+    id: 6,
+    name: "Gaming Mouse",
+    description: "Ergonomic design with ultra-fast response time.",
+    price: 60,
+    image: "https://picsum.photos/id/2/600/400",
+  },
+  {
+    id: 7,
+    name: "Bluetooth Speaker",
+    description: "Deep bass and 360-degree immersive sound.",
+    price: 80,
+    image: "https://picsum.photos/id/3/600/400",
+  },
+  {
+    id: 8,
+    name: "4K Monitor",
+    description: "Crystal clear resolution for work and gaming.",
+    price: 400,
+    image: "https://picsum.photos/id/4/600/400",
+  },
+  {
+    id: 9,
+    name: "External SSD",
+    description: "High-speed data transfer in a compact design.",
+    price: 130,
+    image: "https://picsum.photos/id/5/600/400",
+  },
+  {
+    id: 10,
+    name: "Webcam HD",
+    description: "1080p resolution for professional video calls.",
+    price: 90,
+    image: "https://picsum.photos/id/6/600/400",
+  },
+  {
+    id: 11,
+    name: "Noise Cancelling Earbuds",
+    description: "Compact design with powerful sound isolation.",
+    price: 180,
+    image: "https://picsum.photos/id/7/600/400",
   },
 ];
 
@@ -46,6 +95,16 @@ app.get("/api/items/:id", (req, res) => {
   const item = items.find((i) => i.id === parseInt(req.params.id));
   if (!item) return res.status(404).send("Item not found");
   res.json(item);
+});
+
+// Add new item
+app.post("/api/items", (req, res) => {
+  const newItem = {
+    id: items.length + 1,
+    ...req.body,
+  };
+  items.push(newItem);
+  res.status(201).json(newItem);
 });
 
 // Export the app for Vercel's serverless handler
