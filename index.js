@@ -9,6 +9,13 @@ app.use(express.json());
 // dummy data
 const items = [
   {
+    id: 1,
+    name: "Webcam HD",
+    description: "1080p resolution for professional video calls.",
+    price: 90,
+    image: "https://picsum.photos/id/6/600/400",
+  },
+  {
     id: 2,
     name: "Smartphone",
     description: "Latest model with a stunning 6.7-inch OLED display.",
