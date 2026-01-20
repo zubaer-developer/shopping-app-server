@@ -48,6 +48,12 @@ app.get("/api/items/:id", (req, res) => {
   res.json(item);
 });
 
-app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
-});
+// Export the app for Vercel's serverless handler
+module.exports = app;
+
+//local development working
+if (process.env.NODE_ENV !== "production") {
+  app.listen(PORT, () =>
+    console.log(`Server running on http://localhost:${PORT}`),
+  );
+}
